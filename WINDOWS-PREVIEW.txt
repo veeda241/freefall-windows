@@ -1,0 +1,23 @@
+Freefall | Windows x64 preview 0.2.0
+Independent desktop launcher based on github.com/walidboulanouar/freefall at b015caa.
+MIT license including launcher. Keep LICENSE and dependency notices with copies.
+
+Extract the whole folder. Open Freefall.exe on Windows 10/11 with .NET Framework 4.8.
+The build is unsigned. Check provenance before running. No Python setup required.
+Try Offline demo first. It captures the display locally and simulates a fixed task.
+Gemini modes require your own Gemini API key and an available vision model ID.
+Screenshots and task text go to Google. Charges may apply. Close private content.
+Live control requires typing live in the console. Use a disposable desktop for tests.
+Press Esc twice quickly to stop. Avoid elevated windows. Closing the launcher alone
+does not end a running engine. Review private logs in %LOCALAPPDATA%\FreefallPreview\runs.
+This preview uses the Python Windows backend. No voice UI or macOS overlay.
+Before commercial release test cloud and live modes, review third-party licenses,
+privacy disclosures and branding, and sign the binaries.
+
+Build from source in PowerShell with uv and .NET Framework 4.8
+uv venv .buildenv --python 3.11
+uv pip install --python .buildenv -r windows-build.txt -e .
+.buildenv\Scripts\python.exe -m PyInstaller --noconfirm Engine.spec
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe /out:dist\Engine\Freefall.exe WindowsDesktop.cs
+.buildenv\Scripts\python.exe windows-notices.py
+dist\Engine\Engine.exe run --provider fake:demo --decider local --dry-run --text hi
